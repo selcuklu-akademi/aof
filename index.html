@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selçuklu Akademi | AÖF Quiz Atölyesi</title>
+  <meta name="description" content="Selçuklu Akademi AÖF Quiz Atölyesi — AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda çevrimdışı olarak etkileşimli testlere dönüştürün, akıllı tekrar setleriyle çalışın ve başarı istatistiklerinizi takip edin." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="canonical" href="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / Sosyal Paylaşım -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Selçuklu Akademi" />
+  <meta property="og:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
+  <meta property="og:description" content="AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştürün. Filigran temizleme, otomatik A Grubu cevap anahtarı ve akıllı tekrar setleri." />
+  <meta property="og:url" content="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
+  <meta name="twitter:description" content="AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştüren akıllı çalışma atölyesi." />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Offline / In-Browser PDF Processing Library (pdf.js 3.11.174) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <!-- Hidden File Inputs & Offscreen PDF Canvas -->
+  <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
+  <input id="session-file-input" type="file" accept=".aofquiz,.json,application/json" class="hidden" />
+  <input id="stats-import-input" type="file" accept=".json,application/json" class="hidden" />
+  <canvas id="pdf-render-canvas" class="hidden"></canvas>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Ders Menüsünü Aç" aria-expanded="false" aria-controls="left-sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <button id="brand-home-btn" type="button" class="brand-link" title="PDF Yükleme Ekranına Dön">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="#ffffff">
+            <rect x="4" y="12" width="2.4" height="16" rx="1"></rect>
+            <polygon points="5.2,6 3.5,12 6.9,12"></polygon>
+            <rect x="25.6" y="12" width="2.4" height="16" rx="1"></rect>
+            <polygon points="26.8,6 25.1,12 28.5,12"></polygon>
+            <path d="M16 7.5 C16 7.5 16.9 9.5 16.9 10.6 C19.8 11.4 22.5 14.2 22.5 18 L9.5 18 C9.5 14.2 12.2 11.4 15.1 10.6 C15.1 9.5 16 7.5 16 7.5 Z"></path>
+            <rect x="8.5" y="18.5" width="15" height="9.5" rx="1"></rect>
+            <path d="M14 28 L14 23.2 C14 22 14.9 21.2 16 21.2 C17.1 21.2 18 22 18 23.2 L18 28 Z" fill="#2563eb"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span class="brand-title-main">Selçuklu Akademi</span>
+            <span class="brand-title-sep">|</span>
+            <span class="brand-title-sub">AÖF Quiz Atölyesi</span>
+          </div>
+          <div class="brand-subtitle">Fî Sebîlillâh Eğitim Hizmeti &bull; Tüm Dersler</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button id="header-stats-btn" type="button" class="header-stats-btn" title="Otomatik Başarı İstatistiklerim">
+        <span id="header-stats-label">&#128202; Başarılarım</span>
+      </button>
+      <div class="header-badge" id="header-course-badge">
+        <span class="header-badge-dot"></span>
+        <span id="header-course-count">0 Ders Yüklü</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- PERMANENT FIXED SIDEBAR (DRAWER ON MOBILE) + MAIN WORKSPACE -->
+  <div class="app-shell">
+    <aside id="left-sidebar" class="sidebar" aria-label="Yüklenen Dersler">
+      <div class="sidebar-header">
+        <span class="sidebar-heading">YÜKLENEN DERSLER</span>
+        <div class="sidebar-header-actions">
+          <button id="sidebar-add-pdf-btn" type="button" class="btn-sidebar-add">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>PDF</span>
+          </button>
+          <button id="sidebar-mobile-close-btn" type="button" class="sidebar-mobile-close-btn" aria-label="Menüyü Kapat">&times;</button>
+        </div>
+      </div>
+
+      <div id="sidebar-course-list" class="sidebar-list">
+        <div class="sidebar-empty">Henüz ders yüklenmedi.<br />PDF ekleyerek hemen başlayın.</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-grid">
+          <button id="sidebar-save-btn" type="button" class="btn-sidebar-io" title="Çalışmayı .aofquiz dosyası olarak kaydet" disabled>
+            <span>&#128190; Kaydet</span>
+          </button>
+          <button id="sidebar-load-btn" type="button" class="btn-sidebar-io" title="Kaydedilmiş .aofquiz dosyasını yükle">
+            <span>&#128194; Yükle</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="container">
+
+        <!-- VIEW 1: OPENING UPLOAD SCREEN -->
+        <section id="view-upload" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card">
+            <div class="upload-header">
+              <h1 class="upload-title">AÖF Sınav PDF Yükle &mdash; Tekli veya Çoklu</h1>
+              <p class="upload-desc">
+                %100 tarayıcınızda çevrimdışı çalışır. Çapraz filigranları temizler, A Grubu cevap anahtarını her sorunun kendi görseline kilitler ve doğrudan teste geçer.
+              </p>
+            </div>
+
+            <div id="pdf-dropzone" class="dropzone" role="button" tabindex="0">
+              <div class="dropzone-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="dropzone-title">AÖF Sınav PDF Dosyalarını Buraya Sürükleyin veya Seçin</div>
+              <div class="dropzone-sub">
+                Tekli veya çoklu .pdf yükleyebilirsiniz. İki sütunlu kitapçıklar ve A Grubu cevap anahtarı tabloları otomatik ayrıştırılır.
+              </div>
+              <div class="dropzone-tip">
+                Aynı dersten 2 veya daha fazla dönem PDF'i yüklendiğinde sorular otomatik olarak <strong>&#128293; Tekrarlar</strong>, <strong>&#128279; Benzerler</strong> ve <strong>&#128216; Özgünler</strong> şeklinde 20'lik akıllı setlere ayrılır.
+              </div>
+              <div class="dropzone-actions">
+                <button id="select-pdf-btn" type="button" class="btn btn-primary btn-sm">+ PDF Dosyası Seç</button>
+                <button id="welcome-load-session-btn" type="button" class="btn btn-secondary btn-sm">&#128194; Kayıttan Devam Et (.aofquiz)</button>
+              </div>
+            </div>
+
+            <div id="processing-box" class="progress-card hidden">
+              <div class="progress-top">
+                <div class="progress-filename">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span id="processing-filename">PDF işleniyor...</span>
+                </div>
+                <span id="processing-counter" class="badge badge-blue">1 / 1</span>
+              </div>
+              <div class="progress-track">
+                <div id="processing-bar" class="progress-fill"></div>
+              </div>
+              <div id="processing-status" class="progress-status">Sayfalar hazırlanıyor...</div>
+            </div>
+          </div>
+
+          <button id="welcome-stats-strip" type="button" class="welcome-stats-strip hidden">
+            <span class="welcome-stats-left">
+              <span>&#128202; Genel Başarı Ortalamanız: <span id="welcome-stats-avg" class="welcome-stats-avg">%0</span></span>
+              <span id="welcome-stats-meta" class="welcome-stats-meta">(0 Ders &bull; 0 Deneme)</span>
+            </span>
+            <span class="welcome-stats-cta">Detayları Gör &rsaquo;</span>
+          </button>
+        </section>
+
+        <!-- VIEW 2: INTERACTIVE QUIZ SCREEN -->
+        <section id="view-quiz" class="hidden" style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="card quiz-topbar">
+            <div class="quiz-topbar-row">
+              <div class="quiz-title-wrap">
+                <h2 id="quiz-course-title" class="quiz-course-title">Ders Adı</h2>
+                <span id="quiz-retry-badge" class="badge badge-rose hidden">Yanlış &amp; Boşlar Tekrarı</span>
+              </div>
+            </div>
+
+            <div class="quiz-topbar-row">
+              <div class="quiz-controls">
+                <div class="mode-switch" role="group" aria-label="Çalışma Modu">
+                  <button id="mode-instant-btn" type="button" class="mode-btn active">Anında Kontrol</button>
+                  <button id="mode-exam-btn" type="button" class="mode-btn">Sınav Modu</button>
+                </div>
+
+                <button id="auto-advance-toggle" type="button" class="auto-advance-btn active" role="switch" aria-checked="true" title="Doğruda otomatik geç, yanlışta incelemek için bekle">
+                  <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                  <span>Oto Geçiş</span>
+                </button>
+
+                <div class="timer-pill" title="Geçen Süre">
+                  <span aria-hidden="true">&#9201;</span>
+                  <span id="quiz-timer">00:00</span>
+                </div>
+              </div>
+
+              <div class="quiz-controls">
+                <button id="quiz-ak-btn" type="button" class="btn-topbar-tool" title="Cevap Anahtarını Düzenle">&#128273; Anahtar</button>
+                <button id="quiz-delete-btn" type="button" class="btn-topbar-tool danger" title="Bu Dersi / Dönemi Sil" aria-label="Bu Dersi Sil">&#128465;&#65039;</button>
+                <span class="quiz-topbar-sep" aria-hidden="true"></span>
+                <button id="quiz-finish-top-btn" type="button" class="btn-topbar-tool danger" title="Sınavı erken sonlandır">Bitir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card quiz-progress-strip">
+            <span id="quiz-progress-label" class="quiz-progress-pill">Soru 1 / 20</span>
+            <div class="quiz-progress-track">
+              <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <span id="quiz-progress-pct" class="quiz-progress-pct">%0</span>
+          </div>
+
+          <article class="card quiz-question-card">
+            <div id="q-image-box" class="q-image-box">
+              <span id="q-repeat-badge" class="q-repeat-badge hidden"></span>
+              <img id="questionImg" src="" alt="Soru Görseli" />
+              <span class="q-zoom-badge">&#128269; Büyüt</span>
+            </div>
+            <div id="q-options-grid" class="options-grid" role="radiogroup" aria-label="Seçenekler"></div>
+          </article>
+
+          <div class="quiz-nav-row">
+            <button id="q-prev-btn" type="button" class="btn btn-secondary btn-sm">&lsaquo; Önceki</button>
+            <div class="quiz-nav-right">
+              <button id="q-next-btn" type="button" class="btn btn-secondary btn-sm">Sonraki &rsaquo;</button>
+              <button id="quiz-finish-bottom-btn" type="button" class="btn btn-primary btn-sm hidden" disabled>Sınavı Bitir &#10003;</button>
+            </div>
+          </div>
+
+          <div class="card map-card">
+            <div class="map-header">
+              <span class="map-title">SORU HARİTASI &bull; KISAYOLLAR: &larr;/&rarr;, A-E / 1-5, ENTER</span>
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-dot"></span>Boş</span>
+                <span class="legend-item"><span class="legend-dot answered"></span>İşaretli</span>
+                <span class="legend-item"><span class="legend-dot correct"></span>Doğru</span>
+                <span class="legend-item"><span class="legend-dot wrong"></span>Yanlış</span>
+              </div>
+            </div>
+            <div id="q-map-grid" class="map-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS & REVIEW SCREEN -->
+        <section id="view-results" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card">
+            <div class="results-header">
+              <h2 class="results-title">Sınav Sonuç Özeti</h2>
+              <p id="results-course-title" class="results-subtitle">Ders Adı</p>
+              <div id="results-stats-saved" class="results-stats-saved hidden"></div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box score">
+                <div id="res-score" class="stat-value">0</div>
+                <div class="stat-label">Puan (100 Üzerinden)</div>
+              </div>
+              <div class="stat-box correct">
+                <div id="res-correct" class="stat-value">0</div>
+                <div class="stat-label">Doğru</div>
+              </div>
+              <div class="stat-box wrong">
+                <div id="res-wrong" class="stat-value">0</div>
+                <div class="stat-label">Yanlış</div>
+              </div>
+              <div class="stat-box">
+                <div id="res-blank" class="stat-value">0</div>
+                <div class="stat-label">Boş</div>
+              </div>
+              <div class="stat-box">
+                <div id="res-time" class="stat-value">00:00</div>
+                <div class="stat-label">Geçen Süre</div>
+              </div>
+            </div>
+
+            <div class="results-actions">
+              <button id="res-retry-wrong-btn" type="button" class="btn btn-primary btn-sm hidden">Yanlış &amp; Boşları Tekrar Çöz</button>
+              <button id="res-retry-all-btn" type="button" class="btn btn-secondary btn-sm">Tüm Sınavı Tekrarla</button>
+              <button id="res-upload-new-btn" type="button" class="btn btn-secondary btn-sm">Yeni PDF Yükle</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab active" data-filter="all">Tümü</button>
+              <button type="button" class="filter-tab" data-filter="wrong">Yanlışlar</button>
+              <button type="button" class="filter-tab" data-filter="blank">Boşlar</button>
+              <button type="button" class="filter-tab" data-filter="correct">Doğrular</button>
+            </div>
+            <div id="res-review-list" class="review-list"></div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          Selçuklu Akademi &bull; AÖF Quiz Atölyesi &bull; Fî Sebîlillâh Eğitim Hizmeti
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: STATISTICS MODAL -->
+  <div id="stats-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="stats-modal-title" class="modal-title">&#128202; Başarı İstatistiklerim</h3>
+        <button id="stats-close-btn" type="button" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-summary-grid">
+          <div class="stat-box score">
+            <div id="stats-total-avg" class="stat-value">%0</div>
+            <div class="stat-label">Genel Ortalama</div>
+          </div>
+          <div class="stat-box">
+            <div id="stats-total-attempts" class="stat-value">0</div>
+            <div class="stat-label">Toplam Deneme</div>
+          </div>
+          <div class="stat-box">
+            <div id="stats-total-courses" class="stat-value">0</div>
+            <div class="stat-label">Çözülen Ders</div>
+          </div>
+        </div>
+
+        <div id="stats-course-list" class="stats-course-list"></div>
+        <div id="stats-empty-box" class="empty-box hidden">
+          Henüz tamamlanmış bir sınav kaydınız bulunmuyor.<br />
+          Bir testi bitirdiğinizde başarı ortalamanız burada otomatik olarak birikir.
+        </div>
+      </div>
+      <div class="modal-footer between">
+        <div class="modal-footer-group">
+          <button id="stats-export-btn" type="button" class="btn btn-secondary btn-sm">&#128228; Yedekle</button>
+          <button id="stats-import-btn" type="button" class="btn btn-secondary btn-sm">&#128229; Yükle</button>
+          <button id="stats-clear-all-btn" type="button" class="btn btn-danger-outline btn-sm">Tüm Geçmişi Sıfırla</button>
+        </div>
+        <button id="stats-ok-btn" type="button" class="btn btn-primary btn-sm">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ANSWER KEY EDITOR -->
+  <div id="ak-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="ak-modal-title" class="modal-title">Cevap Anahtarı Düzenle</h3>
+        <button id="ak-close-btn" type="button" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+          Her soru için doğru şıkkı seçebilir veya seçili şıkka tekrar tıklayarak boş bırakabilirsiniz.
+        </p>
+        <div id="ak-grid" class="ak-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="ak-cancel-btn" type="button" class="btn btn-secondary btn-sm">İptal</button>
+        <button id="ak-save-btn" type="button" class="btn btn-primary btn-sm">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CUSTOM CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <h3 id="confirm-title" class="modal-title">Onay</h3>
+        <button id="confirm-close-btn" type="button" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirm-cancel-btn" type="button" class="btn btn-secondary btn-sm">Vazgeç</button>
+        <button id="confirm-ok-btn" type="button" class="btn btn-primary btn-sm">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ZOOM LIGHTBOX -->
+  <div id="lightbox-modal" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Büyütülmüş Soru Görseli">
+    <div class="lightbox-toolbar">
+      <button id="lightbox-zoom-out" type="button" class="lightbox-tool-btn" title="Uzaklaştır">&minus;</button>
+      <button id="lightbox-zoom-reset" type="button" class="lightbox-tool-btn" title="Varsayılan Boyut">%100</button>
+      <button id="lightbox-zoom-in" type="button" class="lightbox-tool-btn" title="Yakınlaştır">+</button>
+      <button id="lightbox-close-btn" type="button" class="lightbox-tool-btn close-btn">Kapat (ESC)</button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Büyütülmüş Soru" class="lightbox-img" />
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
