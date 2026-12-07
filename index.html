@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selçuklu Akademi | AÖF Quiz Atölyesi</title>
-  <meta name="description" content="Selçuklu Akademi | AÖF Quiz Atölyesi — Hasbî Eğitim Faaliyetleri. AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda etkileşimli testlere dönüştürün, akıllı tekrar/benzer setlerini cevap anahtarlı PDF indirin ve AÖF 4 yanlış 1 doğru geçme notunuzu hesaplayın." />
+  <meta name="description" content="Selçuklu Akademi | AÖF Quiz Atölyesi — Hasbî Eğitim Faaliyetleri. AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda etkileşimli testlere dönüştürün, akıllı tekrar/benzer setlerini cevap anahtarlı PDF indirin ve AÖF geçme notunuzu hesaplayın." />
   <meta name="theme-color" content="#0f4c81" />
-  <link rel="canonical" href="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="canonical" href="https://selcuklu-akademi.github.io/aof/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/logo.png?v=2" />
 
   <!-- Open Graph / Sosyal Paylaşım -->
   <meta property="og:type" content="website" />
@@ -16,13 +16,13 @@
   <meta property="og:site_name" content="Selçuklu Akademi" />
   <meta property="og:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
   <meta property="og:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF'lerini tarayıcıda etkileşimli teste dönüştürün, tekrar/benzer setlerinden cevap anahtarlı PDF alın ve AÖF geçme notunuzu takip edin." />
-  <meta property="og:url" content="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
-  <meta property="og:image" content="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/assets/logo.png" />
+  <meta property="og:url" content="https://selcuklu-akademi.github.io/aof/" />
+  <meta property="og:image" content="https://selcuklu-akademi.github.io/aof/assets/logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
   <meta name="twitter:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştüren akıllı çalışma atölyesi." />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <!-- In-Browser PDF Processing (pdf.js 3.11.174) & PDF Export (jsPDF 2.5.1) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -47,7 +47,7 @@
 
       <button id="brand-home-btn" type="button" class="brand-link" title="Ana Ekrana Dön">
         <div class="brand-logo">
-          <img id="brand-logo-img" src="assets/logo.png" alt="Selçuklu Akademi Logosu" class="brand-logo-img" />
+          <img id="brand-logo-img" src="assets/logo.png?v=2" width="38" height="38" alt="Selçuklu Akademi Logosu" class="brand-logo-img" />
         </div>
         <div class="brand-text">
           <div class="brand-title">
@@ -120,69 +120,31 @@
     <main class="main-area">
       <div class="container">
 
-        <!-- VIEW 1: PROFESSIONAL OPENING SCREEN -->
-        <section id="view-upload" style="display: flex; flex-direction: column; gap: 16px;">
-          <!-- Hero Welcome Card -->
-          <div class="card hero-card">
-            <div class="hero-brand-col">
-              <div class="hero-emblem-wrap">
-                <img src="assets/logo.png" alt="Selçuklu Akademi Yıldızı" class="hero-emblem-img" />
-              </div>
-              <div class="hero-copy">
-                <div class="hero-pill-row">
-                  <span class="hero-pill-crimson">Hasbî Eğitim Faaliyetleri</span>
-                  <span class="hero-pill-teal">%100 Tarayıcı İçi &bull; Gizli &amp; Hızlı</span>
-                </div>
-                <h1 class="hero-title">Selçuklu Akademi <span class="hero-title-accent">AÖF Quiz Atölyesi</span></h1>
-                <p class="hero-desc">
-                  AÖF çıkmış sınav PDF kitapçıklarını anında etkileşimli teste dönüştürün, çoklu dönemlerde <strong>Tekrarlar</strong> ve <strong>Benzerler</strong> setlerinden cevap anahtarlı PDF kitapçık üretin, <strong>4 yanlış 1 doğru</strong> geçme notunuzu takip edin.
-                </p>
-              </div>
-            </div>
-
-            <!-- Live Achievement Quick Card (Always visible on Home) -->
-            <button id="welcome-stats-strip" type="button" class="hero-stats-card" title="Başarı İstatistiklerimi Aç">
-              <div class="hero-stats-top">
-                <span class="hero-stats-eyebrow">&#128202; BAŞARILARIM</span>
-                <span id="welcome-stats-grade" class="badge badge-blue hidden">—</span>
-              </div>
-              <div class="hero-stats-value-row">
-                <span id="welcome-stats-avg" class="hero-stats-avg">%0</span>
-                <span class="hero-stats-unit">Genel Ort.</span>
-              </div>
-              <div id="welcome-stats-meta" class="hero-stats-meta">Henüz sınav kaydı yok</div>
-              <span class="hero-stats-cta">Detayları Gör &rsaquo;</span>
-            </button>
-          </div>
-
-          <!-- Primary PDF Upload Card -->
+        <!-- VIEW 1: CLEAN, MINIMALIST OPENING SCREEN -->
+        <section id="view-upload" class="upload-view">
           <div class="card upload-card">
-            <div class="upload-header-row">
-              <div>
-                <h2 class="upload-title">AÖF Sınav PDF Yükle &mdash; Tekli veya Çoklu</h2>
-                <p class="upload-desc">
-                  Çapraz filigranları ve orta çizgiyi temizler, A Grubu cevap anahtarını kilitler, dönemleri otomatik kronolojik sıralar.
-                </p>
+            <div class="upload-header">
+              <div class="upload-eyebrow-row">
+                <span class="hero-pill-crimson">Hasbî Eğitim Faaliyetleri</span>
+                <span class="hero-pill-teal">%100 Tarayıcı İçi</span>
               </div>
-              <button id="welcome-grade-calc-btn" type="button" class="btn btn-secondary btn-sm">
-                &#129518; Geçme Notu Hesapla
-              </button>
+              <h1 class="upload-title">AÖF Sınav PDF Yükle</h1>
+              <p class="upload-desc">
+                Tekli veya çoklu AÖF kitapçığı yükleyin; filigran temizlenir, A Grubu cevap anahtarı kilitlenir ve dönemler kronolojik sıralanır.
+              </p>
             </div>
 
             <div id="pdf-dropzone" class="dropzone" role="button" tabindex="0">
               <div class="dropzone-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="17 8 12 3 7 8"></polyline>
                   <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
               </div>
-              <div class="dropzone-title">AÖF Sınav PDF Dosyalarını Buraya Sürükleyin veya Seçin</div>
+              <div class="dropzone-title">PDF Dosyalarını Buraya Sürükleyin veya Seçin</div>
               <div class="dropzone-sub">
-                Tekli veya çoklu <code>.pdf</code> yükleyebilirsiniz. Yüklediğiniz oturum tarayıcınızda otomatik saklanır.
-              </div>
-              <div class="dropzone-tip">
-                Aynı dersten 2+ dönem PDF'i yüklendiğinde sorular otomatik <strong>&#128293; Tekrarlar</strong>, <strong>&#128279; Benzerler</strong> ve <strong>&#128216; Özgünler</strong> setlerine ayrılır ve cevap anahtarlı <strong>A4 PDF</strong> olarak indirilebilir.
+                Aynı dersten 2+ dönem yüklendiğinde <strong>Tekrarlar</strong>, <strong>Benzerler</strong> ve <strong>Özgünler</strong> setleri oluşur; cevap anahtarlı A4 PDF indirilebilir.
               </div>
               <div class="dropzone-actions">
                 <button id="select-pdf-btn" type="button" class="btn btn-primary">+ PDF Dosyası Seç</button>
@@ -205,24 +167,14 @@
             </div>
           </div>
 
-          <!-- 3-Column Feature Strip -->
-          <div class="feature-grid">
-            <div class="feature-card">
-              <div class="feature-icon feature-icon-teal" aria-hidden="true">&#128196;</div>
-              <h3 class="feature-title">Akıllı PDF &amp; Filigran Temizleyici</h3>
-              <p class="feature-desc">İki sütunlu AÖF kitapçıklarını yüksek çözünürlükte kırpar, çapraz filigranları siler ve A Grubu cevap anahtarını otomatik eşleştirir.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon feature-icon-crimson" aria-hidden="true">&#128293;</div>
-              <h3 class="feature-title">Tekrar &amp; Benzer Setler + PDF Çıktı</h3>
-              <p class="feature-desc">Birden fazla dönemi analiz edip en çok çıkan soruları öne alır. Tekrarlar ve Benzerler setlerini tek tıkla cevap anahtarlı A4 PDF indirir.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon feature-icon-amber" aria-hidden="true">&#127891;</div>
-              <h3 class="feature-title">AÖF 4Y=1D Geçme Notu &amp; Takip</h3>
-              <p class="feature-desc">4 yanlış 1 doğru kuralıyla net puan, harf notu tahmini, vize–final hedefi ve ders bazlı yüzdelik başarı ortalamanızı otomatik kaydeder.</p>
-            </div>
-          </div>
+          <button id="welcome-stats-strip" type="button" class="welcome-stats-strip hidden">
+            <span class="welcome-stats-left">
+              <span>&#128202; Genel Başarı Ortalamanız: <span id="welcome-stats-avg" class="welcome-stats-avg">%0</span></span>
+              <span id="welcome-stats-grade" class="badge badge-blue hidden">—</span>
+              <span id="welcome-stats-meta" class="welcome-stats-meta">(0 Ders &bull; 0 Deneme)</span>
+            </span>
+            <span class="welcome-stats-cta">Detayları Gör &rsaquo;</span>
+          </button>
         </section>
 
         <!-- VIEW 2: INTERACTIVE QUIZ SCREEN -->
@@ -419,7 +371,8 @@
         <div id="stats-course-list" class="stats-course-list"></div>
         <div id="stats-empty-box" class="empty-box hidden">
           Henüz tamamlanmış bir sınav kaydınız bulunmuyor.<br />
-          Bir testi bitirdiğinizde AÖF 4 yanlış 1 doğru başarı yüzdeniz burada otomatik olarak birikir.
+          Bir testi bitirdiğinizde başarı ortalamanız burada otomatik birikir.<br />
+          <small style="display:inline-block;margin-top:6px;color:var(--text-muted);">Daha önce bilgisayarınızdaki yerel HTML dosyasından çözdüyseniz, oradaki <strong>Başarılarım &rarr; Yedekle</strong> dosyasını alttaki <strong>Yükle</strong> butonuyla buraya aktarabilirsiniz.</small>
         </div>
       </div>
       <div class="modal-footer between">
@@ -555,6 +508,6 @@
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=2" defer></script>
 </body>
 </html>

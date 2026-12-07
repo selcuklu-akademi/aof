@@ -2343,15 +2343,15 @@
         els.welcomeStatsGrade.textContent = `${grade.letter} (${grade.gpaStr})`;
         els.welcomeStatsGrade.className = `badge ${grade.statusClass === 'pass' ? 'badge-green' : grade.statusClass === 'cond' ? 'badge-amber' : 'badge-red'}`;
       }
-      els.welcomeStatsMeta.textContent = `${stats.courseCount} Ders • ${stats.totalAttempts} Deneme`;
+      els.welcomeStatsMeta.textContent = `(${stats.courseCount} Ders • ${stats.totalAttempts} Deneme)`;
+      els.welcomeStatsStrip.classList.remove('hidden');
     } else {
       els.headerStatsLabel.textContent = '📊 Başarılarım';
       els.headerStatsBtn.classList.remove('has-stats');
-      els.welcomeStatsAvg.textContent = '%0';
       if (els.welcomeStatsGrade) {
         els.welcomeStatsGrade.classList.add('hidden');
       }
-      els.welcomeStatsMeta.textContent = 'İlk testinizi bitirince otomatik kaydedilir';
+      els.welcomeStatsStrip.classList.add('hidden');
     }
   }
 
@@ -3097,6 +3097,22 @@
     showToast('Çalışma .aofquiz dosyası olarak kaydedildi.', 'success');
   }
 
+  function recoverStatsFromExamStatesIfEmpty() {
+    if (computeGlobalStats().totalAttempts > 0 || !state.examStates || !state.subjects.length) return;
+    state.subjects.forEach((sub) => {
+      const checkList = [
+        ...(sub.periods || []).map((p) => makeExamKey('period', p.id)),
+        ...(sub.smartSets || []).map((s) => makeExamKey('smart', s.id))
+      ];
+      checkList.forEach((k) => {
+        const st = state.examStates[k];
+        if (st && st.status === 'completed' && st.lastScore !== null && Number.isFinite(Number(st.lastScore))) {
+          recordCourseAttempt(sub.name, Number(st.lastScore));
+        }
+      });
+    });
+  }
+
   async function loadSessionFile(file) {
     if (!file) return;
     try {
@@ -3123,6 +3139,7 @@
       if (data.statsBackup) {
         mergeImportedStats(data.statsBackup);
       }
+      recoverStatsFromExamStatesIfEmpty();
 
       renderSidebar();
       renderStatsIndicators();
@@ -3322,15 +3339,23 @@
   }
 
   if (els.quizPdfBtn) {
-    els.quizPdfBtn.addEventListener('click', () => {
+    els.quizPdfBtn.addEventListener('click', async () => {
       if (!state.activeQuiz) return;
       const qz = state.activeQuiz;
-      exportQuestionsToPdf({
-        courseName: qz.statKey || qz.title,
-        setTitle: qz.isRetrySubset ? `${qz.title} (Yanlış & Boşlar)` : qz.title,
-        questions: qz.questions,
-        filenameBase: qz.title
-      });
+      const prevHtml = els.quizPdfBtn.innerHTML;
+      els.quizPdfBtn.disabled = true;
+      els.quizPdfBtn.textContent = '⏳ Hazırlanıyor...';
+      try {
+        await exportQuestionsToPdf({
+          courseName: qz.statKey || qz.title,
+          setTitle: qz.isRetrySubset ? `${qz.title} (Yanlış & Boşlar)` : qz.title,
+          questions: qz.questions,
+          filenameBase: qz.title
+        });
+      } finally {
+        els.quizPdfBtn.disabled = false;
+        els.quizPdfBtn.innerHTML = prevHtml;
+      }
     });
   }
 
@@ -3577,6 +3602,7 @@
     state.autoAdvance = saved.autoAdvance !== false;
     state.examCountdown = !!saved.examCountdown;
     sortAllSubjects();
+    recoverStatsFromExamStatesIfEmpty();
     renderSidebar();
     updateStatsUI();
     showToast(`Önceki oturumunuz (${state.subjects.length} ders) otomatik geri yüklendi.`, 'info');

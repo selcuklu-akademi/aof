@@ -4,7 +4,7 @@
 
 AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcı içinde (sunucusuz) etkileşimli testlere dönüştüren, akıllı tekrar/benzer setlerinden cevap anahtarlı A4 PDF kitapçık üreten ve AÖF 4 yanlış 1 doğru geçme notunu hesaplayan çalışma platformu.
 
-🌐 **Canlı Site:** [https://selcuklu-akademi.github.io/aof-quiz-atolyesi/](https://selcuklu-akademi.github.io/aof-quiz-atolyesi/)
+🌐 **Canlı Site:** [https://selcuklu-akademi.github.io/aof/](https://selcuklu-akademi.github.io/aof/)
 
 ## Öne Çıkan Özellikler
 
