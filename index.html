@@ -4,25 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selçuklu Akademi | AÖF Quiz Atölyesi</title>
-  <meta name="description" content="Selçuklu Akademi AÖF Quiz Atölyesi — AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda çevrimdışı olarak etkileşimli testlere dönüştürün, akıllı tekrar setleriyle çalışın ve başarı istatistiklerinizi takip edin." />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="Selçuklu Akademi | AÖF Quiz Atölyesi — Hasbî Eğitim Faaliyetleri. AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda etkileşimli testlere dönüştürün, akıllı tekrar/benzer setlerini cevap anahtarlı PDF indirin ve AÖF 4 yanlış 1 doğru geçme notunuzu hesaplayın." />
+  <meta name="theme-color" content="#0f4c81" />
   <link rel="canonical" href="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
 
   <!-- Open Graph / Sosyal Paylaşım -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:site_name" content="Selçuklu Akademi" />
   <meta property="og:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
-  <meta property="og:description" content="AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştürün. Filigran temizleme, otomatik A Grubu cevap anahtarı ve akıllı tekrar setleri." />
+  <meta property="og:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF'lerini tarayıcıda etkileşimli teste dönüştürün, tekrar/benzer setlerinden cevap anahtarlı PDF alın ve AÖF geçme notunuzu takip edin." />
   <meta property="og:url" content="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/" />
+  <meta property="og:image" content="https://selcuklu-akademi.github.io/aof-quiz-atolyesi/assets/logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
-  <meta name="twitter:description" content="AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştüren akıllı çalışma atölyesi." />
+  <meta name="twitter:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştüren akıllı çalışma atölyesi." />
 
   <link rel="stylesheet" href="css/style.css" />
-  <!-- Offline / In-Browser PDF Processing Library (pdf.js 3.11.174) -->
+  <!-- In-Browser PDF Processing (pdf.js 3.11.174) & PDF Export (jsPDF 2.5.1) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
   <!-- Hidden File Inputs & Offscreen PDF Canvas -->
@@ -42,17 +45,9 @@
         </svg>
       </button>
 
-      <button id="brand-home-btn" type="button" class="brand-link" title="PDF Yükleme Ekranına Dön">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="#ffffff">
-            <rect x="4" y="12" width="2.4" height="16" rx="1"></rect>
-            <polygon points="5.2,6 3.5,12 6.9,12"></polygon>
-            <rect x="25.6" y="12" width="2.4" height="16" rx="1"></rect>
-            <polygon points="26.8,6 25.1,12 28.5,12"></polygon>
-            <path d="M16 7.5 C16 7.5 16.9 9.5 16.9 10.6 C19.8 11.4 22.5 14.2 22.5 18 L9.5 18 C9.5 14.2 12.2 11.4 15.1 10.6 C15.1 9.5 16 7.5 16 7.5 Z"></path>
-            <rect x="8.5" y="18.5" width="15" height="9.5" rx="1"></rect>
-            <path d="M14 28 L14 23.2 C14 22 14.9 21.2 16 21.2 C17.1 21.2 18 22 18 23.2 L18 28 Z" fill="#2563eb"></path>
-          </svg>
+      <button id="brand-home-btn" type="button" class="brand-link" title="Ana Ekrana Dön">
+        <div class="brand-logo">
+          <img id="brand-logo-img" src="assets/logo.png" alt="Selçuklu Akademi Logosu" class="brand-logo-img" />
         </div>
         <div class="brand-text">
           <div class="brand-title">
@@ -60,14 +55,21 @@
             <span class="brand-title-sep">|</span>
             <span class="brand-title-sub">AÖF Quiz Atölyesi</span>
           </div>
-          <div class="brand-subtitle">Fî Sebîlillâh Eğitim Hizmeti &bull; Tüm Dersler</div>
+          <div class="brand-subtitle">Hasbî Eğitim Faaliyetleri &bull; Tüm Dersler</div>
         </div>
       </button>
     </div>
 
     <div class="header-right">
+      <button id="header-grade-btn" type="button" class="header-tool-btn" title="AÖF Geçme Notu ve Vize-Final Hesaplayıcı">
+        <span aria-hidden="true">&#129518;</span>
+        <span class="header-tool-label">Geçme Notu</span>
+      </button>
       <button id="header-stats-btn" type="button" class="header-stats-btn" title="Otomatik Başarı İstatistiklerim">
         <span id="header-stats-label">&#128202; Başarılarım</span>
+      </button>
+      <button id="theme-toggle-btn" type="button" class="header-icon-btn" title="Gece Çalışma Modunu Değiştir" aria-label="Tema Değiştir">
+        <span id="theme-toggle-icon" aria-hidden="true">&#127769;</span>
       </button>
       <div class="header-badge" id="header-course-badge">
         <span class="header-badge-dot"></span>
@@ -109,20 +111,62 @@
             <span>&#128194; Yükle</span>
           </button>
         </div>
+        <button id="sidebar-clear-workspace-btn" type="button" class="btn-sidebar-clear hidden" title="Yüklenen PDF oturumunu temizle (Başarı istatistikleriniz korunur)">
+          &#128465;&#65039; Oturumu Temizle
+        </button>
       </div>
     </aside>
 
     <main class="main-area">
       <div class="container">
 
-        <!-- VIEW 1: OPENING UPLOAD SCREEN -->
-        <section id="view-upload" style="display: flex; flex-direction: column; gap: 14px;">
-          <div class="card">
-            <div class="upload-header">
-              <h1 class="upload-title">AÖF Sınav PDF Yükle &mdash; Tekli veya Çoklu</h1>
-              <p class="upload-desc">
-                %100 tarayıcınızda çevrimdışı çalışır. Çapraz filigranları temizler, A Grubu cevap anahtarını her sorunun kendi görseline kilitler ve doğrudan teste geçer.
-              </p>
+        <!-- VIEW 1: PROFESSIONAL OPENING SCREEN -->
+        <section id="view-upload" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Hero Welcome Card -->
+          <div class="card hero-card">
+            <div class="hero-brand-col">
+              <div class="hero-emblem-wrap">
+                <img src="assets/logo.png" alt="Selçuklu Akademi Yıldızı" class="hero-emblem-img" />
+              </div>
+              <div class="hero-copy">
+                <div class="hero-pill-row">
+                  <span class="hero-pill-crimson">Hasbî Eğitim Faaliyetleri</span>
+                  <span class="hero-pill-teal">%100 Tarayıcı İçi &bull; Gizli &amp; Hızlı</span>
+                </div>
+                <h1 class="hero-title">Selçuklu Akademi <span class="hero-title-accent">AÖF Quiz Atölyesi</span></h1>
+                <p class="hero-desc">
+                  AÖF çıkmış sınav PDF kitapçıklarını anında etkileşimli teste dönüştürün, çoklu dönemlerde <strong>Tekrarlar</strong> ve <strong>Benzerler</strong> setlerinden cevap anahtarlı PDF kitapçık üretin, <strong>4 yanlış 1 doğru</strong> geçme notunuzu takip edin.
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Achievement Quick Card (Always visible on Home) -->
+            <button id="welcome-stats-strip" type="button" class="hero-stats-card" title="Başarı İstatistiklerimi Aç">
+              <div class="hero-stats-top">
+                <span class="hero-stats-eyebrow">&#128202; BAŞARILARIM</span>
+                <span id="welcome-stats-grade" class="badge badge-blue hidden">—</span>
+              </div>
+              <div class="hero-stats-value-row">
+                <span id="welcome-stats-avg" class="hero-stats-avg">%0</span>
+                <span class="hero-stats-unit">Genel Ort.</span>
+              </div>
+              <div id="welcome-stats-meta" class="hero-stats-meta">Henüz sınav kaydı yok</div>
+              <span class="hero-stats-cta">Detayları Gör &rsaquo;</span>
+            </button>
+          </div>
+
+          <!-- Primary PDF Upload Card -->
+          <div class="card upload-card">
+            <div class="upload-header-row">
+              <div>
+                <h2 class="upload-title">AÖF Sınav PDF Yükle &mdash; Tekli veya Çoklu</h2>
+                <p class="upload-desc">
+                  Çapraz filigranları ve orta çizgiyi temizler, A Grubu cevap anahtarını kilitler, dönemleri otomatik kronolojik sıralar.
+                </p>
+              </div>
+              <button id="welcome-grade-calc-btn" type="button" class="btn btn-secondary btn-sm">
+                &#129518; Geçme Notu Hesapla
+              </button>
             </div>
 
             <div id="pdf-dropzone" class="dropzone" role="button" tabindex="0">
@@ -135,14 +179,14 @@
               </div>
               <div class="dropzone-title">AÖF Sınav PDF Dosyalarını Buraya Sürükleyin veya Seçin</div>
               <div class="dropzone-sub">
-                Tekli veya çoklu .pdf yükleyebilirsiniz. İki sütunlu kitapçıklar ve A Grubu cevap anahtarı tabloları otomatik ayrıştırılır.
+                Tekli veya çoklu <code>.pdf</code> yükleyebilirsiniz. Yüklediğiniz oturum tarayıcınızda otomatik saklanır.
               </div>
               <div class="dropzone-tip">
-                Aynı dersten 2 veya daha fazla dönem PDF'i yüklendiğinde sorular otomatik olarak <strong>&#128293; Tekrarlar</strong>, <strong>&#128279; Benzerler</strong> ve <strong>&#128216; Özgünler</strong> şeklinde 20'lik akıllı setlere ayrılır.
+                Aynı dersten 2+ dönem PDF'i yüklendiğinde sorular otomatik <strong>&#128293; Tekrarlar</strong>, <strong>&#128279; Benzerler</strong> ve <strong>&#128216; Özgünler</strong> setlerine ayrılır ve cevap anahtarlı <strong>A4 PDF</strong> olarak indirilebilir.
               </div>
               <div class="dropzone-actions">
-                <button id="select-pdf-btn" type="button" class="btn btn-primary btn-sm">+ PDF Dosyası Seç</button>
-                <button id="welcome-load-session-btn" type="button" class="btn btn-secondary btn-sm">&#128194; Kayıttan Devam Et (.aofquiz)</button>
+                <button id="select-pdf-btn" type="button" class="btn btn-primary">+ PDF Dosyası Seç</button>
+                <button id="welcome-load-session-btn" type="button" class="btn btn-secondary">&#128194; Kayıttan Devam Et (.aofquiz)</button>
               </div>
             </div>
 
@@ -161,13 +205,24 @@
             </div>
           </div>
 
-          <button id="welcome-stats-strip" type="button" class="welcome-stats-strip hidden">
-            <span class="welcome-stats-left">
-              <span>&#128202; Genel Başarı Ortalamanız: <span id="welcome-stats-avg" class="welcome-stats-avg">%0</span></span>
-              <span id="welcome-stats-meta" class="welcome-stats-meta">(0 Ders &bull; 0 Deneme)</span>
-            </span>
-            <span class="welcome-stats-cta">Detayları Gör &rsaquo;</span>
-          </button>
+          <!-- 3-Column Feature Strip -->
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon feature-icon-teal" aria-hidden="true">&#128196;</div>
+              <h3 class="feature-title">Akıllı PDF &amp; Filigran Temizleyici</h3>
+              <p class="feature-desc">İki sütunlu AÖF kitapçıklarını yüksek çözünürlükte kırpar, çapraz filigranları siler ve A Grubu cevap anahtarını otomatik eşleştirir.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon feature-icon-crimson" aria-hidden="true">&#128293;</div>
+              <h3 class="feature-title">Tekrar &amp; Benzer Setler + PDF Çıktı</h3>
+              <p class="feature-desc">Birden fazla dönemi analiz edip en çok çıkan soruları öne alır. Tekrarlar ve Benzerler setlerini tek tıkla cevap anahtarlı A4 PDF indirir.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon feature-icon-amber" aria-hidden="true">&#127891;</div>
+              <h3 class="feature-title">AÖF 4Y=1D Geçme Notu &amp; Takip</h3>
+              <p class="feature-desc">4 yanlış 1 doğru kuralıyla net puan, harf notu tahmini, vize–final hedefi ve ders bazlı yüzdelik başarı ortalamanızı otomatik kaydeder.</p>
+            </div>
+          </div>
         </section>
 
         <!-- VIEW 2: INTERACTIVE QUIZ SCREEN -->
@@ -192,13 +247,17 @@
                   <span>Oto Geçiş</span>
                 </button>
 
-                <div class="timer-pill" title="Geçen Süre">
-                  <span aria-hidden="true">&#9201;</span>
-                  <span id="quiz-timer">00:00</span>
+                <div class="timer-group">
+                  <div id="quiz-timer-pill" class="timer-pill" title="Geçen / Kalan Süre">
+                    <span aria-hidden="true">&#9201;</span>
+                    <span id="quiz-timer">00:00</span>
+                  </div>
+                  <button id="countdown-toggle-btn" type="button" class="countdown-chip hidden" title="AÖF 30 dakika geri sayımını aç/kapat">30 dk</button>
                 </div>
               </div>
 
               <div class="quiz-controls">
+                <button id="quiz-pdf-btn" type="button" class="btn-topbar-tool" title="Bu testi cevap anahtarıyla birlikte A4 PDF olarak indir">&#128196; PDF</button>
                 <button id="quiz-ak-btn" type="button" class="btn-topbar-tool" title="Cevap Anahtarını Düzenle">&#128273; Anahtar</button>
                 <button id="quiz-delete-btn" type="button" class="btn-topbar-tool danger" title="Bu Dersi / Dönemi Sil" aria-label="Bu Dersi Sil">&#128465;&#65039;</button>
                 <span class="quiz-topbar-sep" aria-hidden="true"></span>
@@ -258,7 +317,8 @@
             <div class="stats-grid">
               <div class="stat-box score">
                 <div id="res-score" class="stat-value">0</div>
-                <div class="stat-label">Puan (100 Üzerinden)</div>
+                <div id="res-score-sub" class="stat-sub">0,00 Net &bull; Ham: %0</div>
+                <div class="stat-label">AÖF Puanı (4Y=1D)</div>
               </div>
               <div class="stat-box correct">
                 <div id="res-correct" class="stat-value">0</div>
@@ -266,6 +326,7 @@
               </div>
               <div class="stat-box wrong">
                 <div id="res-wrong" class="stat-value">0</div>
+                <div id="res-wrong-sub" class="stat-sub">-0,00 net</div>
                 <div class="stat-label">Yanlış</div>
               </div>
               <div class="stat-box">
@@ -278,8 +339,36 @@
               </div>
             </div>
 
+            <!-- AÖF Passing Grade & Letter Estimation Panel -->
+            <div id="res-aof-panel" class="aof-eval-card">
+              <div class="aof-eval-top">
+                <div class="aof-grade-badge-wrap">
+                  <div id="res-letter-badge" class="aof-letter-badge pass">AA</div>
+                  <div class="aof-grade-texts">
+                    <div class="aof-grade-headline">
+                      <span id="res-status-text" class="aof-status-text">Geçti</span>
+                      <span id="res-gpa-pill" class="badge badge-blue">Katsayı: 4,00</span>
+                    </div>
+                    <div id="res-formula-text" class="aof-formula-text">
+                      4 yanlış 1 doğruyu götürür kuralına göre hesaplandı.
+                    </div>
+                  </div>
+                </div>
+                <button id="res-open-grade-calc-btn" type="button" class="btn btn-secondary btn-sm">
+                  &#129518; Vize–Final Hesapla
+                </button>
+              </div>
+
+              <div id="res-vize-targets" class="aof-targets-grid"></div>
+
+              <p class="aof-curve-note">
+                <strong>Çan Eğrisi (Bağıl Değerlendirme) Notu:</strong> Harf tahmini Anadolu Üniversitesi AÖF mutlak tablosuna ve <strong>4 yanlış 1 doğru</strong> kuralına göredir. 30+ öğrencili derslerde çan eğrisi harf aralıklarını birkaç puan yukarı veya aşağı esnetebilir; ancak <strong>35 puan alt sınırı (FF)</strong> sabittir. CD, DC ve DD notları genel ortalamanın (GNO) en az 2,00 olması şartıyla koşullu geçer sayılır.
+              </p>
+            </div>
+
             <div class="results-actions">
               <button id="res-retry-wrong-btn" type="button" class="btn btn-primary btn-sm hidden">Yanlış &amp; Boşları Tekrar Çöz</button>
+              <button id="res-export-pdf-btn" type="button" class="btn btn-secondary btn-sm">&#128196; Testi PDF İndir</button>
               <button id="res-retry-all-btn" type="button" class="btn btn-secondary btn-sm">Tüm Sınavı Tekrarla</button>
               <button id="res-upload-new-btn" type="button" class="btn btn-secondary btn-sm">Yeni PDF Yükle</button>
             </div>
@@ -297,13 +386,13 @@
         </section>
 
         <footer class="app-footer">
-          Selçuklu Akademi &bull; AÖF Quiz Atölyesi &bull; Fî Sebîlillâh Eğitim Hizmeti
+          Selçuklu Akademi &bull; AÖF Quiz Atölyesi &bull; Hasbî Eğitim Faaliyetleri
         </footer>
       </div>
     </main>
   </div>
 
-  <!-- MODAL 1: STATISTICS MODAL -->
+  <!-- MODAL 1: STATISTICS MODAL (BAŞARILARIM) -->
   <div id="stats-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -314,7 +403,8 @@
         <div class="stats-summary-grid">
           <div class="stat-box score">
             <div id="stats-total-avg" class="stat-value">%0</div>
-            <div class="stat-label">Genel Ortalama</div>
+            <div id="stats-total-grade" class="stat-sub">Tahmini: —</div>
+            <div class="stat-label">Genel Başarı Ort.</div>
           </div>
           <div class="stat-box">
             <div id="stats-total-attempts" class="stat-value">0</div>
@@ -329,7 +419,7 @@
         <div id="stats-course-list" class="stats-course-list"></div>
         <div id="stats-empty-box" class="empty-box hidden">
           Henüz tamamlanmış bir sınav kaydınız bulunmuyor.<br />
-          Bir testi bitirdiğinizde başarı ortalamanız burada otomatik olarak birikir.
+          Bir testi bitirdiğinizde AÖF 4 yanlış 1 doğru başarı yüzdeniz burada otomatik olarak birikir.
         </div>
       </div>
       <div class="modal-footer between">
@@ -343,7 +433,76 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ANSWER KEY EDITOR -->
+  <!-- MODAL 2: AÖF PASSING GRADE & VIZE-FINAL CALCULATOR -->
+  <div id="grade-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grade-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="grade-modal-title" class="modal-title">&#129518; AÖF Geçme Notu &amp; Net Hesaplayıcı</h3>
+        <button id="grade-close-btn" type="button" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="grade-calc-section">
+          <div class="grade-calc-heading">1. Tek Sınav Net &amp; Puan Hesabı (4 Yanlış 1 Doğru)</div>
+          <div class="grade-input-grid">
+            <label class="grade-field">
+              <span>Soru Sayısı</span>
+              <input id="calc-total" type="number" min="1" max="100" value="20" />
+            </label>
+            <label class="grade-field">
+              <span>Doğru</span>
+              <input id="calc-correct" type="number" min="0" max="100" value="14" />
+            </label>
+            <label class="grade-field">
+              <span>Yanlış</span>
+              <input id="calc-wrong" type="number" min="0" max="100" value="4" />
+            </label>
+          </div>
+          <div id="calc-single-result" class="grade-result-banner"></div>
+        </div>
+
+        <div class="grade-calc-section">
+          <div class="grade-calc-heading">2. Vize (%30) + Final (%70) Dönem Sonu Hesabı</div>
+          <div class="grade-input-grid two-col">
+            <label class="grade-field">
+              <span>Ara Sınav / Vize Puanı (%30)</span>
+              <input id="calc-vize" type="number" min="0" max="100" step="0.25" value="65" />
+            </label>
+            <label class="grade-field">
+              <span>Dönem Sonu / Final Puanı (%70)</span>
+              <input id="calc-final" type="number" min="0" max="100" step="0.25" value="55" />
+            </label>
+          </div>
+          <div id="calc-term-result" class="grade-result-banner"></div>
+          <div id="calc-needed-final" class="aof-targets-grid" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="grade-calc-section">
+          <div class="grade-calc-heading">AÖF Mutlak Harf Notu Tablosu (Referans)</div>
+          <div class="grade-ref-grid">
+            <div class="grade-ref-item pass"><strong>AA</strong><span>84–100</span><small>4,00</small></div>
+            <div class="grade-ref-item pass"><strong>AB</strong><span>77–83,99</span><small>3,70</small></div>
+            <div class="grade-ref-item pass"><strong>BA</strong><span>71–76,99</span><small>3,30</small></div>
+            <div class="grade-ref-item pass"><strong>BB</strong><span>66–70,99</span><small>3,00</small></div>
+            <div class="grade-ref-item pass"><strong>BC</strong><span>61–65,99</span><small>2,70</small></div>
+            <div class="grade-ref-item pass"><strong>CB</strong><span>56–60,99</span><small>2,30</small></div>
+            <div class="grade-ref-item pass"><strong>CC</strong><span>50–55,99</span><small>2,00</small></div>
+            <div class="grade-ref-item cond"><strong>CD</strong><span>46–49,99</span><small>1,70</small></div>
+            <div class="grade-ref-item cond"><strong>DC</strong><span>40–45,99</span><small>1,30</small></div>
+            <div class="grade-ref-item cond"><strong>DD</strong><span>35–39,99</span><small>1,00</small></div>
+            <div class="grade-ref-item fail"><strong>FF</strong><span>0–34,99</span><small>0,00</small></div>
+          </div>
+          <p class="aof-curve-note" style="margin-top: 10px;">
+            30 ve üzeri öğrencisi bulunan derslerde bağıl değerlendirme (çan eğrisi) uygulanır ve harf aralıkları sınıf ortalamasına göre esneyebilir. <strong>35 puan alt sınırı</strong> ise her durumda geçerlidir.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="grade-ok-btn" type="button" class="btn btn-primary btn-sm">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ANSWER KEY EDITOR -->
   <div id="ak-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -363,7 +522,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: CUSTOM CONFIRMATION MODAL -->
+  <!-- MODAL 4: CUSTOM CONFIRMATION MODAL -->
   <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-box sm">
       <div class="modal-header">
@@ -380,7 +539,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: ZOOM LIGHTBOX -->
+  <!-- MODAL 5: ZOOM LIGHTBOX -->
   <div id="lightbox-modal" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Büyütülmüş Soru Görseli">
     <div class="lightbox-toolbar">
       <button id="lightbox-zoom-out" type="button" class="lightbox-tool-btn" title="Uzaklaştır">&minus;</button>
