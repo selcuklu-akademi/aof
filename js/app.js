@@ -1462,25 +1462,27 @@
 
   /**
    * Stage 1 (Page-Level Surgical Divider Removal):
-   * Scans x between 44% and 56% of canvas width for continuous vertical dark-ink lines
-   * and wipes them pure white #ffffff. Returns exact divider X for strict column clamping.
+   * Scans the narrow center band (47%..53% of canvas width) for the single continuous
+   * page-spanning vertical divider line (>= 45% of body height) and wipes ONLY that narrow
+   * cluster pure white #ffffff, so table borders inside columns can NEVER shift gutterX
+   * or erase right-column question numbers (e.g., Q5-Q7 next to a table).
    */
   function erasePageVerticalDivider(srcCanvas, headerBottomY, footerTopY) {
     const w = srcCanvas.width;
     const h = srcCanvas.height;
-    const xStart = Math.floor(w * 0.44);
-    const xEnd = Math.floor(w * 0.56);
-    const scanYStart = Math.max(0, Math.floor(h * 0.10));
-    const scanYEnd = Math.min(h - 1, Math.floor(h * 0.90));
+    const xStart = Math.floor(w * 0.47);
+    const xEnd = Math.floor(w * 0.53);
+    const scanYStart = Math.max(0, Math.floor(headerBottomY));
+    const scanYEnd = Math.min(h - 1, Math.floor(footerTopY));
     const scanW = xEnd - xStart + 1;
     const scanH = scanYEnd - scanYStart;
-    if (scanW <= 4 || scanH <= 40) return null;
+    if (scanW <= 4 || scanH <= 80) return null;
 
     const ctx = srcCanvas.getContext('2d', { willReadFrequently: true });
     const img = ctx.getImageData(xStart, scanYStart, scanW, scanH);
     const data = img.data;
-    const minRunLen = Math.min(180, Math.floor(h * 0.25));
-    const dividerCols = [];
+    const minRunLen = Math.max(260, Math.floor(scanH * 0.45));
+    const colRuns = [];
 
     for (let x = 0; x < scanW; x++) {
       let curRun = 0;
@@ -1504,21 +1506,45 @@
       }
 
       if (maxRun >= minRunLen) {
-        dividerCols.push(xStart + x);
+        colRuns.push({ absX: xStart + x, maxRun });
       }
     }
 
-    if (!dividerCols.length) return null;
+    if (!colRuns.length) return null;
 
-    const minDivX = Math.max(0, dividerCols[0] - 2);
-    const maxDivX = Math.min(w - 1, dividerCols[dividerCols.length - 1] + 2);
+    // Group qualifying x columns into contiguous clusters (gap <= 3px) and pick ONLY the best single divider
+    const clusters = [];
+    for (const c of colRuns) {
+      const last = clusters[clusters.length - 1];
+      if (last && c.absX - last.endX <= 3) {
+        last.endX = c.absX;
+        if (c.maxRun > last.bestRun) last.bestRun = c.maxRun;
+      } else {
+        clusters.push({ startX: c.absX, endX: c.absX, bestRun: c.maxRun });
+      }
+    }
+
+    const pageMid = w * 0.5;
+    const validClusters = clusters.filter((cl) => (cl.endX - cl.startX + 1) <= 12);
+    if (!validClusters.length) return null;
+
+    validClusters.sort((a, b) => {
+      if (Math.abs(b.bestRun - a.bestRun) > 60) return b.bestRun - a.bestRun;
+      const distA = Math.abs((a.startX + a.endX) / 2 - pageMid);
+      const distB = Math.abs((b.startX + b.endX) / 2 - pageMid);
+      return distA - distB;
+    });
+
+    const chosen = validClusters[0];
+    const minDivX = Math.max(0, chosen.startX - 2);
+    const maxDivX = Math.min(w - 1, chosen.endX + 2);
     const eraseY0 = Math.max(0, Math.floor(headerBottomY));
     const eraseY1 = Math.min(h, Math.ceil(footerTopY));
 
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(minDivX, eraseY0, maxDivX - minDivX + 1, Math.max(1, eraseY1 - eraseY0));
 
-    return Math.round((dividerCols[0] + dividerCols[dividerCols.length - 1]) / 2);
+    return Math.round((chosen.startX + chosen.endX) / 2);
   }
 
   function detectColumnGutterX(srcCanvas, headerBottomY, footerTopY) {
@@ -1629,10 +1655,10 @@
     const cropTopRelY = Math.max(0, firstInkRelY - Math.round(8 * scale));
     if (cropBottomRelY <= cropTopRelY + 6) return null;
 
-    // Stage 2: Wipe thin vertical lines (width <= 8px, height >= 45%) in outer 10% left/right edges
+    // Stage 2: Wipe thin vertical divider artifacts (width <= 8px, height >= 55%) ONLY in outer 4% edges
     const sliceH = cropBottomRelY - cropTopRelY + 1;
-    const edgeBand = Math.max(12, Math.floor(w0 * 0.10));
-    const minLineSpan = Math.floor(sliceH * 0.45);
+    const edgeBand = Math.max(10, Math.min(28, Math.floor(w0 * 0.04)));
+    const minLineSpan = Math.floor(sliceH * 0.55);
 
     const eraseEdgeLines = (xStart, xEnd) => {
       const tallCols = new Uint8Array(w0);
@@ -1972,8 +1998,8 @@
         return anchors;
       };
 
-      const leftAnchors = extractColumnAnchors(marginX, gutterX - 6);
-      const rightAnchors = extractColumnAnchors(gutterX + 6, canvasW - marginX);
+      const leftAnchors = extractColumnAnchors(marginX, gutterX - 4);
+      const rightAnchors = extractColumnAnchors(gutterX + 3, canvasW - marginX);
 
       // Stop if Q1 repeats on a later page after 10+ questions (B-booklet start)
       const pageHasQ1 = [...leftAnchors, ...rightAnchors].some((a) => a.num === 1);
@@ -2038,8 +2064,8 @@
         }
       };
 
-      processColumn(leftAnchors, marginX, gutterX - 6);
-      processColumn(rightAnchors, gutterX + 6, canvasW - marginX);
+      processColumn(leftAnchors, marginX, gutterX - 4);
+      processColumn(rightAnchors, gutterX + 3, canvasW - marginX);
     }
 
     const questions = Array.from(questionsMap.values()).sort((a, b) => a.number - b.number);
