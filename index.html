@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://selcuklu-akademi.github.io/aof/" />
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/logo.png?v=2" />
+  <link rel="manifest" href="./manifest.json" />
 
   <!-- Open Graph / Sosyal Paylaşım -->
   <meta property="og:type" content="website" />
@@ -520,5 +521,12 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="js/app.js?v=2" defer></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
