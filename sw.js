@@ -1,4 +1,4 @@
-const CACHE_NAME = 'selcuklu-akademi-aof-v4';
+const CACHE_NAME = 'selcuklu-akademi-aof-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,9 +13,7 @@ const PRECACHE_CDN_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 ];
 const CDN_HOSTS = [
-  'cdnjs.cloudflare.com',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
+  'cdnjs.cloudflare.com'
 ];
 
 async function precacheExternal(cache, url) {
