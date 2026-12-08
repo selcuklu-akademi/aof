@@ -1,9 +1,9 @@
-const CACHE_NAME = 'selcuklu-akademi-aof-v2';
+const CACHE_NAME = 'selcuklu-akademi-aof-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './css/style.css?v=3',
-  './js/app.js?v=3',
+  './js/app.js?v=4',
   './assets/logo.png?v=2',
   './assets/favicon.png?v=2',
   './manifest.json'
@@ -66,7 +66,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || (url.origin === self.location.origin && url.pathname.endsWith('.js'))) {
     event.respondWith(
       fetch(req)
         .then((res) => {

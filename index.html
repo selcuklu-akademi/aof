@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selçuklu Akademi | AÖF Quiz Atölyesi</title>
-  <meta name="description" content="Selçuklu Akademi | AÖF Quiz Atölyesi — Hasbî Eğitim Faaliyetleri. AÖF çıkmış sınav PDF kitapçıklarını %100 tarayıcınızda etkileşimli testlere dönüştürün, akıllı tekrar/benzer setlerini cevap anahtarlı PDF indirin ve AÖF geçme notunuzu hesaplayın." />
+  <title>Selçuklu Akademi | Açıköğretim Quiz Atölyesi</title>
+  <meta name="description" content="Selçuklu Akademi | Açıköğretim (AÖF) Uyumlu Quiz Atölyesi — Hasbî Eğitim Faaliyetleri. %100 tarayıcı içi bağımsız çalışma ve geçme notu hesaplama aracı. Resmî kurumlarla bağlantısı yoktur." />
   <meta name="theme-color" content="#0f4c81" />
   <link rel="canonical" href="https://selcuklu-akademi.github.io/aof/" />
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
@@ -15,22 +15,30 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:site_name" content="Selçuklu Akademi" />
-  <meta property="og:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
-  <meta property="og:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF'lerini tarayıcıda etkileşimli teste dönüştürün, tekrar/benzer setlerinden cevap anahtarlı PDF alın ve AÖF geçme notunuzu takip edin." />
+  <meta property="og:title" content="Selçuklu Akademi | Açıköğretim Quiz Atölyesi" />
+  <meta property="og:description" content="Hasbî Eğitim Faaliyetleri • Açıköğretim (AÖF) uyumlu %100 tarayıcı içi bağımsız çalışma ve geçme notu aracı." />
   <meta property="og:url" content="https://selcuklu-akademi.github.io/aof/" />
   <meta property="og:image" content="https://selcuklu-akademi.github.io/aof/assets/logo.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Selçuklu Akademi | AÖF Quiz Atölyesi" />
-  <meta name="twitter:description" content="Hasbî Eğitim Faaliyetleri • AÖF çıkmış sınav PDF kitapçıklarını tarayıcınızda etkileşimli testlere dönüştüren akıllı çalışma atölyesi." />
+  <meta name="twitter:title" content="Selçuklu Akademi | Açıköğretim Quiz Atölyesi" />
+  <meta name="twitter:description" content="Hasbî Eğitim Faaliyetleri • Açıköğretim (AÖF) uyumlu bağımsız tarayıcı içi çalışma aracı." />
 
   <link rel="stylesheet" href="css/style.css?v=3" />
-  <!-- Google Analytics 4 (Ortak Selçuklu Akademi Ölçüm Kimliği) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJLX2L0D28"></script>
+  <!-- Google Analytics 4 (Çerezsiz / Consent Mode v2 — GDPR & KVKK Uyumlu) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJLX2L0D28"></script>
+  <script>
     gtag('js', new Date());
-    gtag('config', 'G-QJLX2L0D28', { anonymize_ip: true });
+    gtag('config', 'G-QJLX2L0D28', { anonymize_ip: true, client_storage: 'none' });
   </script>
   <!-- In-Browser PDF Processing (pdf.js 3.11.174) & PDF Export (jsPDF 2.5.1) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -65,9 +73,9 @@
           <div class="brand-title">
             <span class="brand-title-main">Selçuklu Akademi</span>
             <span class="brand-title-sep">|</span>
-            <span class="brand-title-sub">AÖF Quiz Atölyesi</span>
+            <span class="brand-title-sub">Açıköğretim Quiz Atölyesi</span>
           </div>
-          <div class="brand-subtitle">Hasbî Eğitim Faaliyetleri &bull; Ana Portal için logoya tıklayın</div>
+          <div class="brand-subtitle">Hasbî Eğitim Faaliyetleri &bull; AÖF Uyumlu Bağımsız Araç</div>
         </div>
       </button>
     </div>
@@ -140,9 +148,9 @@
                 <span class="hero-pill-crimson">Hasbî Eğitim Faaliyetleri</span>
                 <span class="hero-pill-teal">%100 Tarayıcı İçi</span>
               </div>
-              <h1 class="upload-title">AÖF Sınav PDF Yükle</h1>
+              <h1 class="upload-title">Açıköğretim (AÖF) Uyumlu PDF Yükle</h1>
               <p class="upload-desc">
-                Tekli veya çoklu AÖF kitapçığı yükleyin; filigran temizlenir, A Grubu cevap anahtarı kilitlenir ve dönemler kronolojik sıralanır.
+                Tekli veya çoklu sınav kitapçığı yükleyin; sayfa kontrastı optimize edilir, A Grubu cevap anahtarı eşleştirilir ve dönemler kronolojik sıralanır.
               </p>
             </div>
 
@@ -177,6 +185,10 @@
               </div>
               <div id="processing-status" class="progress-status">Sayfalar hazırlanıyor...</div>
             </div>
+
+            <p style="margin-top: 14px; font-size: 11.5px; color: var(--text-muted); text-align: center; line-height: 1.5;">
+              <strong>Bağımsız Araç &amp; Yasal Bilgilendirme:</strong> Anadolu Üniversitesi veya herhangi bir resmî kurumla bağlantısı olmayan bağımsız ve hasbî bir araçtır. Sunucuda hiçbir PDF veya soru barındırılmaz; tüm işlemler kendi cihazınızda gerçekleşir. Yüklenen dokümanların telif hakları ilgili hak sahiplerine aittir; ticari amaçla çoğaltılamaz.
+            </p>
           </div>
 
           <button id="welcome-stats-strip" type="button" class="welcome-stats-strip hidden">
@@ -349,8 +361,14 @@
           </div>
         </section>
 
-        <footer class="app-footer">
-          Selçuklu Akademi &bull; AÖF Quiz Atölyesi &bull; Hasbî Eğitim Faaliyetleri
+        <footer class="app-footer" style="display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;">
+          <div>
+            Selçuklu Akademi &bull; Açıköğretim Quiz Atölyesi &bull; Hasbî Eğitim Faaliyetleri &bull;
+            <button type="button" id="aof-legal-open-btn" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-weight:700;padding:0;">Yasal Uyarı, Gizlilik (KVKK) &amp; Telif</button>
+          </div>
+          <div style="font-size:11px;opacity:0.78;max-width:740px;line-height:1.45;">
+            Anadolu Üniversitesi, T.C. MEB veya herhangi bir resmî kurumla bağlantısı bulunmayan bağımsız ve hasbî bir araçtır. Çerezsiz çalışır; hiçbir sınav sorusu veya PDF barındırmaz, tüm işlemler yerel cihazınızda gerçekleşir.
+          </div>
         </footer>
       </div>
     </main>
@@ -517,10 +535,29 @@
     </div>
   </div>
 
+  <!-- MODAL 6: YASAL UYARI, GİZLİLİK (KVKK / GDPR) & TELİF -->
+  <div id="aof-legal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aof-legal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="aof-legal-title" class="modal-title">Yasal Uyarı, Gizlilik (KVKK / GDPR) &amp; Telif</h3>
+        <button id="aof-legal-close-btn" type="button" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body" style="font-size:13px;line-height:1.6;color:var(--text-secondary);display:flex;flex-direction:column;gap:12px;">
+        <div><strong style="color:var(--text-primary);">1. Bağımsızlık ve Marka Beyanı (6769 sayılı SMK):</strong> Selçuklu Akademi, kâr amacı gütmeyen (hasbî), reklamsız ve ücretsiz bir dijital eğitim destek girişimidir. Anadolu Üniversitesi, T.C. MEB veya herhangi bir resmî/özel kurumla kurumsal bağlantısı bulunmamaktadır. “AÖF” kısaltması yalnızca uyumlu sınav formatını tanımlamak için bilgilendirme amaçlı kullanılır.</div>
+        <div><strong style="color:var(--text-primary);">2. Telif Hakları ve Kullanıcı Sorumluluğu (5846 sayılı FSEK &amp; DMCA):</strong> Sunucularımızda hiçbir sınav sorusu veya PDF dokümanı barındırılmaz ve dağıtılmaz. Tüm işlemler kullanıcının kendi cihazında yerel olarak gerçekleşir. Yüklenen dokümanların tüm telif hakları ilgili hak sahiplerine (resmî kurum / yayıncı) aittir; ticari amaçlı çoğaltma, satış ve umuma açık dağıtım yasaktır. Tüm yasal sorumluluk kullanıcıya aittir.</div>
+        <div><strong style="color:var(--text-primary);">3. Gizlilik, KVKK (6698) &amp; GDPR:</strong> Yüklenen PDF’ler ve çalışma istatistikleri hiçbir sunucuya gönderilmez; yalnızca tarayıcınızda tutulur ve dilediğiniz an silinebilir. Sitemiz çerezsiz (cookieless / Consent Mode v2) çalışır; reklam veya takip çerezi bırakmaz.</div>
+        <div><strong style="color:var(--text-primary);">4. Hak İhlali Bildirimi (Uyar-Kaldır):</strong> Hak sahipleri veya kurumlar <a href="https://github.com/selcuklu-akademi" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">github.com/selcuklu-akademi</a> üzerinden bildirimde bulunabilir; talepler en geç 72 saat içinde değerlendirilip gereği yapılır.</div>
+      </div>
+      <div class="modal-footer">
+        <button id="aof-legal-ok-btn" type="button" class="btn btn-primary btn-sm">Anladım, Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="js/app.js?v=3" defer></script>
+  <script src="js/app.js?v=4" defer></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function () {

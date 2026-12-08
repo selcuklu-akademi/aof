@@ -535,6 +535,18 @@
       .slice(0, 64) || 'aof_quiz_kitapcik';
   }
 
+  let aofExportConsentAccepted = false;
+  function confirmAofExportConsent() {
+    if (aofExportConsentAccepted) return true;
+    const ok = window.confirm(
+      'Telif ve Bireysel Kullanım Onayı:\n\n' +
+      'Yüklediğiniz dokümanların tüm telif hakları ilgili hak sahiplerine (resmî kurum / yayıncı) aittir.\n' +
+      'Bu çıktıyı yalnızca bireysel/hasbî eğitim amacıyla kullanacağınızı, ticari amaçla çoğaltıp satmayacağınızı ve tüm yasal sorumluluğun tarafınıza ait olduğunu onaylıyor musunuz?'
+    );
+    if (ok) aofExportConsentAccepted = true;
+    return ok;
+  }
+
   async function exportQuestionsToPdf({ courseName, setTitle, questions, filenameBase }) {
     if (!Array.isArray(questions) || !questions.length) {
       showToast('PDF oluşturmak için soru bulunamadı.', 'warning');
@@ -544,13 +556,13 @@
       showToast('PDF oluşturma kütüphanesi (jsPDF) yüklenemedi. İnternet bağlantınızı kontrol edin.', 'error');
       return;
     }
+    if (!confirmAofExportConsent()) return;
 
     showToast(`"${setTitle}" PDF kitapçığı hazırlanıyor (${questions.length} soru)...`, 'info');
 
     try {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-      const logoDataUrl = await getLogoDataUrlSafe();
       const pageW = 210;
       const pageH = 297;
       const marginX = 10;
@@ -562,45 +574,41 @@
       const dateStr = new Date().toLocaleDateString('tr-TR');
 
       const drawPageChrome = (pageNum, subtitleText) => {
-        // Header banner via canvas for crisp Turkish glyphs
+        // Header banner via canvas for crisp Turkish glyphs (marka reklamı olmadan, kullanıcı sorumluluğunda bireysel çalışma başlığı)
         const headerImg = renderCanvasBanner(pageW - marginX * 2, 16, (ctx, w, h, s) => {
-          const textX = logoDataUrl ? 14.5 * s : 0;
+          const textX = 0;
           ctx.fillStyle = '#0f4c81';
-          ctx.font = `800 ${4.1 * s}px "Segoe UI", Arial, sans-serif`;
-          ctx.fillText('SELÇUKLU AKADEMİ  |  AÖF QUİZ ATÖLYESİ', textX, 5.2 * s);
+          ctx.font = `800 ${4.0 * s}px "Segoe UI", Arial, sans-serif`;
+          ctx.fillText('BİREYSEL ÇALIŞMA TESTİ', textX, 5.2 * s);
 
           ctx.fillStyle = '#0f172a';
           ctx.font = `700 ${3.4 * s}px "Segoe UI", Arial, sans-serif`;
           const headTitle = `${courseName} • ${subtitleText}`;
           ctx.fillText(headTitle.slice(0, 82), textX, 10.6 * s);
 
-          ctx.fillStyle = '#b91c3c';
+          ctx.fillStyle = '#475569';
           ctx.font = `700 ${2.7 * s}px "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'right';
-          ctx.fillText(`Hasbî Eğitim Faaliyetleri • ${dateStr}`, w, 5.2 * s);
+          ctx.fillText(`Bireysel Eğitim Amaçlıdır • ${dateStr}`, w, 5.2 * s);
           ctx.fillStyle = '#64748b';
           ctx.font = `600 ${2.7 * s}px "Segoe UI", Arial, sans-serif`;
           ctx.fillText(`${questions.length} Soru • Sayfa ${pageNum}`, w, 10.6 * s);
           ctx.textAlign = 'left';
 
-          // Crimson + Navy double rule
-          ctx.fillStyle = '#b91c3c';
+          ctx.fillStyle = '#0f4c81';
           ctx.fillRect(0, h - 1.2 * s, 32 * s, 0.7 * s);
           ctx.fillStyle = '#cbd5e1';
           ctx.fillRect(32 * s, h - 1.1 * s, w - 32 * s, 0.5 * s);
         });
         doc.addImage(headerImg, 'PNG', marginX, 6, pageW - marginX * 2, 16);
-        if (logoDataUrl) {
-          doc.addImage(logoDataUrl, 'PNG', marginX, 6.2, 12.5, 12.5);
-        }
 
-        // Footer banner
+        // Footer banner with universal copyright & non-commercial notice
         const footerImg = renderCanvasBanner(pageW - marginX * 2, 8, (ctx, w, h, s) => {
           ctx.fillStyle = '#e2e8f0';
           ctx.fillRect(0, 0.6 * s, w, 0.4 * s);
           ctx.fillStyle = '#64748b';
-          ctx.font = `600 ${2.5 * s}px "Segoe UI", Arial, sans-serif`;
-          ctx.fillText('Selçuklu Akademi • AÖF Quiz Atölyesi • Hasbî Eğitim Faaliyetleri', 0, 5.4 * s);
+          ctx.font = `600 ${2.25 * s}px "Segoe UI", Arial, sans-serif`;
+          ctx.fillText('İçeriğin telif hakları ilgili hak sahibine aittir • Yalnızca bireysel/hasbî eğitim amaçlıdır; ticari amaçla çoğaltılamaz ve satılamaz.', 0, 5.4 * s);
           ctx.textAlign = 'right';
           ctx.fillText(`Sayfa ${pageNum}`, w, 5.4 * s);
           ctx.textAlign = 'left';
@@ -3104,6 +3112,7 @@
 
   function saveSessionFile() {
     if (!state.subjects.length) return;
+    if (!confirmAofExportConsent()) return;
     syncActiveQuizToExamState();
 
     const payload = {
@@ -3615,6 +3624,21 @@
   // =========================================================================
   // 13. INITIALIZATION (THEME + STATS + INDEXEDDB AUTO-RESTORE)
   // =========================================================================
+  // Yasal Uyarı & KVKK/GDPR Modalı
+  (function bindAofLegalModal() {
+    const m = document.getElementById('aof-legal-modal');
+    const openBtn = document.getElementById('aof-legal-open-btn');
+    const closeBtn = document.getElementById('aof-legal-close-btn');
+    const okBtn = document.getElementById('aof-legal-ok-btn');
+    const open = () => m && m.classList.add('active');
+    const close = () => m && m.classList.remove('active');
+    if (openBtn) openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    if (okBtn) okBtn.addEventListener('click', close);
+    if (m) m.addEventListener('click', (e) => { if (e.target === m) close(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+
   initTheme();
   renderSidebar();
   updateStatsUI();

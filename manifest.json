@@ -1,7 +1,7 @@
 {
-  "name": "Selçuklu Akademi — AÖF Quiz Atölyesi",
-  "short_name": "AÖF Atölyesi",
-  "description": "Hasbî Eğitim Faaliyetleri — AÖF çıkmış sınav PDF'lerinden etkileşimli test ve geçme notu",
+  "name": "Selçuklu Akademi — Açıköğretim Quiz Atölyesi",
+  "short_name": "Açıköğretim Quiz",
+  "description": "Hasbî Eğitim Faaliyetleri — Açıköğretim (AÖF) Uyumlu Bağımsız Çalışma ve Geçme Notu Aracı",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
