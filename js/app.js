@@ -2297,45 +2297,18 @@
         const isExpanded = state.openCourseKey === subject.id;
         const list = subject.activeTab === 'smart' ? subject.smartSets : subject.periods;
 
-        let pdfExportRowHtml = '';
         let itemsHtml = '';
         if (isExpanded) {
-          if (subject.activeTab === 'smart') {
-            const hasRepeats = subject.smartSets.some((s) => s.category === 'repeat');
-            const hasSimilar = subject.smartSets.some((s) => s.category === 'similar');
-            if (hasRepeats || hasSimilar) {
-              pdfExportRowHtml = `<div class="folder-pdf-export-row">`;
-              if (hasRepeats) {
-                pdfExportRowHtml += `<button type="button" class="folder-pdf-btn" data-action="export-category-pdf" data-subject="${subject.id}" data-category="repeat" title="Tüm Tekrarlar sorularını cevap anahtarlı A4 PDF olarak indir">&#128196; Tekrarlar PDF</button>`;
-              }
-              if (hasSimilar) {
-                pdfExportRowHtml += `<button type="button" class="folder-pdf-btn" data-action="export-category-pdf" data-subject="${subject.id}" data-category="similar" title="Tüm Benzerler sorularını cevap anahtarlı A4 PDF olarak indir">&#128196; Benzerler PDF</button>`;
-              }
-              pdfExportRowHtml += `</div>`;
-            }
-          }
-
           list.forEach((entry) => {
             const type = subject.activeTab === 'smart' ? 'smart' : 'period';
             const key = makeExamKey(type, entry.id);
             const cls = getItemStatusClass(key, key === activeKey);
             const label = type === 'smart' ? `${entry.shortTitle} (${entry.questions.length})` : entry.label;
-            if (type === 'smart') {
-              itemsHtml += `
-                <div class="sidebar-item-row">
-                  <button type="button" class="sidebar-item sub-item ${cls}" data-action="open" data-subject="${subject.id}" data-type="${type}" data-item="${entry.id}" title="${escapeHtml(label)}">
-                    <span class="sidebar-item-label">${escapeHtml(label)}</span>
-                    ${getStatusPillsHtml(key)}
-                  </button>
-                  <button type="button" class="sidebar-pdf-mini-btn" data-action="export-item-pdf" data-subject="${subject.id}" data-type="${type}" data-item="${entry.id}" title="${escapeHtml(entry.shortTitle)} setini cevap anahtarlı PDF indir" aria-label="PDF İndir">&#128196;</button>
-                </div>`;
-            } else {
-              itemsHtml += `
-                <button type="button" class="sidebar-item sub-item ${cls}" data-action="open" data-subject="${subject.id}" data-type="${type}" data-item="${entry.id}" title="${escapeHtml(label)}">
-                  <span class="sidebar-item-label">${escapeHtml(label)}</span>
-                  ${getStatusPillsHtml(key)}
-                </button>`;
-            }
+            itemsHtml += `
+              <button type="button" class="sidebar-item sub-item ${cls}" data-action="open" data-subject="${subject.id}" data-type="${type}" data-item="${entry.id}" title="${escapeHtml(label)}">
+                <span class="sidebar-item-label">${escapeHtml(label)}</span>
+                ${getStatusPillsHtml(key)}
+              </button>`;
           });
         }
 
@@ -2356,7 +2329,6 @@
                 <button type="button" class="folder-tab-btn ${subject.activeTab === 'smart' ? 'active' : ''}" data-action="tab" data-subject="${subject.id}" data-tab="smart">Akıllı Setler</button>
                 <button type="button" class="folder-tab-btn ${subject.activeTab === 'periods' ? 'active' : ''}" data-action="tab" data-subject="${subject.id}" data-tab="periods">Dönemler</button>
               </div>
-              ${pdfExportRowHtml}
               <div class="folder-items">${itemsHtml}</div>
             </div>
           </div>`;
@@ -3311,33 +3283,6 @@
     } else if (action === 'open') {
       setMobileSidebarOpen(false);
       openTarget({ subjectId, type: btn.dataset.type, itemId: btn.dataset.item });
-    } else if (action === 'export-category-pdf') {
-      const cat = btn.dataset.category;
-      const matchingSets = subject.smartSets.filter((s) => s.category === cat);
-      const mergedQuestions = [];
-      matchingSets.forEach((s) => mergedQuestions.push(...s.questions));
-      const catLabel = cat === 'repeat' ? 'Tekrarlar (Tümü)' : cat === 'similar' ? 'Benzerler (Tümü)' : 'Özgünler (Tümü)';
-      setMobileSidebarOpen(false);
-      exportQuestionsToPdf({
-        courseName: subject.name,
-        setTitle: catLabel,
-        questions: mergedQuestions,
-        filenameBase: `${subject.name}_${cat === 'repeat' ? 'tekrarlar' : 'benzerler'}`
-      });
-    } else if (action === 'export-item-pdf') {
-      const type = btn.dataset.type;
-      const itemId = btn.dataset.item;
-      const list = type === 'smart' ? subject.smartSets : subject.periods;
-      const item = list.find((it) => it.id === itemId);
-      if (!item) return;
-      const title = type === 'smart' ? item.shortTitle : item.label;
-      setMobileSidebarOpen(false);
-      exportQuestionsToPdf({
-        courseName: subject.name,
-        setTitle: title,
-        questions: item.questions,
-        filenameBase: `${subject.name}_${title}`
-      });
     }
   });
 

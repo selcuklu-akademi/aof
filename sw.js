@@ -1,17 +1,16 @@
-const CACHE_NAME = 'selcuklu-akademi-aof-v3';
+const CACHE_NAME = 'selcuklu-akademi-aof-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './css/style.css?v=3',
-  './js/app.js?v=4',
+  './js/app.js?v=5',
   './assets/logo.png?v=2',
   './assets/favicon.png?v=2',
   './manifest.json'
 ];
 const PRECACHE_CDN_URLS = [
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 ];
 const CDN_HOSTS = [
   'cdnjs.cloudflare.com',
